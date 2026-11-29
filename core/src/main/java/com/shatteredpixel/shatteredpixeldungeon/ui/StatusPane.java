@@ -125,7 +125,7 @@ public class StatusPane extends Component {
 			@Override
 			protected void onClick () {
 				Camera.main.panTo( Dungeon.hero.sprite.center(), 5f );
-				GameScene.show( new WndHero() );
+				com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero.showModMenu();
 			}
 			
 			@Override
@@ -183,7 +183,7 @@ public class StatusPane extends Component {
 			@Override
 			protected void onClick () {
 				Camera.main.panTo( Dungeon.hero.sprite.center(), 5f );
-				GameScene.show( new WndHero() );
+				com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero.showModMenu();
 			}
 		};
 		add(heroInfoOnBar);
