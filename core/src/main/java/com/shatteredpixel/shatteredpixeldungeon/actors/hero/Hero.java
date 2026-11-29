@@ -205,6 +205,34 @@ public class Hero extends Char {
 	public static final int MAX_LEVEL = 30;
 
 	public static final int STARTING_STR = 10;
+
+	// ===== MOD: vida infinita / dano infinito =====
+	public static boolean modGodMode = true;
+	public static boolean modInfiniteDmg = false;
+
+	public static void showModMenu() {
+		Game.runOnRenderThread(new Callback() {
+			@Override
+			public void call() {
+				GameScene.show(new WndOptions(new ImpSprite(),
+						"MOD",
+						"Toque para ligar/desligar",
+						"Vida infinita: " + (modGodMode ? "LIGADA" : "desligada"),
+						"Dano infinito: " + (modInfiniteDmg ? "LIGADO" : "desligado"),
+						"Info do her\u00f3i",
+						"Fechar") {
+					@Override
+					protected void onSelect(int index) {
+						super.onSelect(index);
+						if (index == 0) modGodMode = !modGodMode;
+						else if (index == 1) modInfiniteDmg = !modInfiniteDmg;
+						else if (index == 2) GameScene.show(new WndHero());
+					}
+				});
+			}
+		});
+	}
+	// ===== fim MOD =====
 	
 	private static final float TIME_TO_REST		    = 1f;
 	private static final float TIME_TO_SEARCH	    = 2f;
@@ -671,6 +699,7 @@ public class Hero extends Char {
 	
 	@Override
 	public int damageRoll() {
+		if (modInfiniteDmg) return 100000; // MOD
 		KindOfWeapon wep = belongings.attackingWeapon();
 		int dmg;
 
@@ -1643,7 +1672,7 @@ public class Hero extends Char {
 		}
 
 		// MOD: vida infinita (herói ignora todo dano)
-		if (true) return;
+		if (modGodMode) return;
 
 		//regular damage interrupt, triggers on any damage except specific mild DOT effects
 		// unless the player recently hit 'continue moving', in which case this is ignored
